@@ -20,7 +20,7 @@ class Product_page(Base):
     product_type = "//label[@for='prof_56_12400']"
     show_products = "//span[@class='ModelFilter__TxtBtnFormBlock']"
     main_word = "//h1[@class='Page__TitleActivePage']"
-    accept_button = "//span[@data-label='accept_all']"
+
 
     #Getters
     def get_price_min(self):
@@ -34,17 +34,14 @@ class Product_page(Base):
     def get_product_type(self):
         return WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.XPATH, self.product_type)))
     def get_show_products(self):
-        return WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.XPATH, self.show_products)))
+        return WebDriverWait(self.driver, 30).until(EC.element_to_be_clickable((By.XPATH, self.show_products)))
     def get_main_word(self):
         return WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.XPATH, self.main_word)))
-    def get_accept_button(self):
-        return WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.XPATH, self.accept_button)))
+
 
 
     #Actions
-    def click_accept_button(self):
-        self.get_accept_button().click()
-        print("Accept button is clicked")
+
 
     def input_price_min(self):
         self.get_price_min().send_keys("1000")
@@ -76,7 +73,7 @@ class Product_page(Base):
 
     #Methods
     def work_with_filters(self):
-        self.click_accept_button()
+
         self.input_price_min()
         self.input_price_max()
         self.select_manufacturer()
@@ -85,6 +82,7 @@ class Product_page(Base):
         self.select_product_type()
         self.click_show_products()
         self.assert_word(self.get_main_word(),'Ноутбуки')
+        self.get_screenshot()
 
 
 

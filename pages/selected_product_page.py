@@ -42,6 +42,7 @@ class Selected_product_page(Base):
     #Methods
     def select_product(self):
         self.select_first_product_and_verify()
+        self.get_screenshot()
 
 
 

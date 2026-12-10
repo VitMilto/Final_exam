@@ -53,6 +53,7 @@ class Shop_page(Base):
         self.click_add_to_cart_button()
         self.click_checkout_button()
         print("Cart is opened. Correct product in cart")
+        self.get_screenshot()
 
 
 
