@@ -44,12 +44,12 @@ class Shop_page(Base):
 
     #Methods
     def buy_product(self):
-        # original_window = self.driver.current_window_handle
         self.get_shop_button().click()
         WebDriverWait(self.driver, 15).until(EC.number_of_windows_to_be(2))
         new_window = self.driver.window_handles[-1]
         self.driver.switch_to.window(new_window)
         print("Shop window is opened")
+
         self.click_add_to_cart_button()
         self.click_checkout_button()
         print("Cart is opened. Correct product in cart")
