@@ -1,16 +1,15 @@
-import time
+import allure
 
-from selenium.webdriver.support.expected_conditions import text_to_be_present_in_element
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.action_chains import ActionChains
+
 
 from base.base_class import  Base
 
 class Shop_page(Base):
-    def __init__(self, driver):
-        super().__init__(driver)
+
 
     #Locators
     shop_button = "//a[@data-testid='shop-link-button-promo'][1]"
@@ -44,16 +43,17 @@ class Shop_page(Base):
 
     #Methods
     def buy_product(self):
-        self.get_shop_button().click()
-        WebDriverWait(self.driver, 15).until(EC.number_of_windows_to_be(2))
-        new_window = self.driver.window_handles[-1]
-        self.driver.switch_to.window(new_window)
-        print("Shop window is opened")
+        with allure.step("Buy Products"):
+            self.get_shop_button().click()
+            WebDriverWait(self.driver, 15).until(EC.number_of_windows_to_be(2))
+            new_window = self.driver.window_handles[-1]
+            self.driver.switch_to.window(new_window)
+            print("Shop window is opened")
 
-        self.click_add_to_cart_button()
-        self.click_checkout_button()
-        print("Cart is opened. Correct product in cart")
-        self.get_screenshot()
+            self.click_add_to_cart_button()
+            self.click_checkout_button()
+            print("Cart is opened. Correct product in cart")
+            self.get_screenshot()
 
 
 

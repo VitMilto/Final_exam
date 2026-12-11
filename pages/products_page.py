@@ -9,8 +9,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from base.base_class import  Base
 
 class Product_page(Base):
-    def __init__(self, driver):
-        super().__init__(driver)
+
 
     #Locators
     price_min = "//input[@id='minnum_45']"

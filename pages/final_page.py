@@ -1,17 +1,14 @@
-import time
+import allure
 
-from selenium.webdriver.support.expected_conditions import text_to_be_present_in_element
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.action_chains import ActionChains
+
 
 from base.base_class import  Base
 
 class Final_page(Base):
-    def __init__(self, driver):
-        super().__init__(driver)
-
     #Locators
     city = "//input[@placeholder='Город']"
     full_name = "//input[@placeholder='Ф.И.О. Получателя']"
@@ -58,11 +55,12 @@ class Final_page(Base):
 
     #Methods
     def final_actions(self):
-        self.input_city('Brest')
-        self.input_full_name('Test Testovisch')
-        self.input_phone('465465756')
-        self.input_email('sfghgh@sdfhfgh.com')
-        print("Final we click last button on the shop")
+        with allure.step("Final Action"):
+            self.input_city('Brest')
+            self.input_full_name('Test Testovisch')
+            self.input_phone('465465756')
+            self.input_email('sfghgh@sdfhfgh.com')
+            print("Final we click last button on the shop")
 
 
 

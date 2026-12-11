@@ -1,5 +1,5 @@
 import time
-import pytest
+import allure
 from selenium import webdriver
 
 from pages.main_page import Main_page
@@ -8,6 +8,7 @@ from pages.selected_product_page import Selected_product_page
 from pages.shop_page import Shop_page
 from pages.final_page import Final_page
 
+@allure.description("Test buy Product")
 def test_select_product():
     driver = webdriver.Chrome()
 

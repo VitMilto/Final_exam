@@ -1,4 +1,5 @@
-import datetime
+from datetime import datetime
+from pathlib import Path
 
 class Base():
 
@@ -22,9 +23,15 @@ class Base():
 
     #Method screenshot
     def get_screenshot(self):
-        now_date = datetime.datetime.now().strftime("%Y-%m-%d.%H-%M-%S")
-        name_screenshot = 'screenshot_' + now_date + '.png'
-        self.driver.save_screenshot('C:\\Users\\Apathy\\PycharmProjects\\Final_exam\\screen\\' + name_screenshot)
+        now_date = datetime.now().strftime("%Y-%m-%d.%H-%M-%S")
+        name_screenshot = f'screenshot_{now_date}.png'
+
+        current_dir = Path(__file__).resolve().parent
+        screen_dir = current_dir.parent / 'screen'
+
+        screen_dir.mkdir(parents=True, exist_ok=True)
+
+        self.driver.save_screenshot(str(screen_dir / name_screenshot))
 
     # Method assert url
     def assert_url(self,result):

@@ -9,8 +9,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from base.base_class import  Base
 
 class Selected_product_page(Base):
-    def __init__(self, driver):
-        super().__init__(driver)
+
 
     #Locators
     product = "//a[@class='ModelList__LinkModel Page__GA4LinkBlock'][1]"
@@ -41,8 +40,9 @@ class Selected_product_page(Base):
 
     #Methods
     def select_product(self):
-        self.select_first_product_and_verify()
-        self.get_screenshot()
+        with allure.step("Select product"):
+            self.select_first_product_and_verify()
+            self.get_screenshot()
 
 
 
